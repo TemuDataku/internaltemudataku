@@ -32,7 +32,7 @@ mencakup seluruh domain bisnis aplikasi, di antaranya:
   dan lain-lain.
 
 Per catatan terakhir, skema ini terdiri dari **135 model (tabel)** dan
-**31 enum**, dikelola dalam satu file `schema.prisma`.
+**32 enum**, dikelola dalam satu file `schema.prisma`.
 
 ## 3. Cakupan & Cara Membaca Dokumen Ini
 
@@ -4267,11 +4267,15 @@ dari modul E-Learning (5.47 & 5.52), tidak didefinisikan ulang di sini.)*
 >   `<prefix>_` + 22 karakter acak (mis. `frm_...`), lihat "Format ID Modul
 >   Form" di bawah. `@default(cuid())` di schema hanya cadangan; tabel di
 >   modul lain tetap memakai cuid.
-> - Status & tipe memakai **enum sungguhan** (7 enum, lihat di bawah),
+> - Status & tipe memakai **enum sungguhan** (8 enum, lihat di bawah),
 >   bukan `String` freetext seperti di banyak modul lain.
 > - Modul `Event` **belum ada** di skema. `forms.eventId` cuma kolom
 >   `String` biasa, **bukan FK** - ada komentar `TODO` di skema untuk
 >   menambahkan relasinya setelah model `Event` dibuat.
+> - Untuk Form Event, **info Event yang tampil di halaman publik disimpan
+>   langsung di tabel `forms`** lewat 10 kolom berawalan `event*` (judul,
+>   deskripsi, jadwal, mode, lokasi, penyelenggara, label kategori,
+>   timeline, FAQ) - bukan di tabel Event terpisah. Lihat `forms` (5.117a).
 
 ### Enum Modul Form
 
@@ -4294,10 +4298,16 @@ dari modul E-Learning (5.47 & 5.52), tidak didefinisikan ulang di sini.)*
 | | `GRID_COLUMN` | Kolom pada grid. |
 | `FormResponseStatus` | `DRAFT` | Autosave responder, **belum** dihitung sebagai submission final. |
 | | `SUBMITTED` | Sudah dikirim (submission final). |
+| `FormEventMode` | `ONLINE` | Event diadakan online. |
+| | `OFFLINE` | Event diadakan tatap muka di lokasi tertentu. |
+| | `HYBRID` | Event online dan tatap muka sekaligus. |
 
 `FormNavigationAction` dipakai di dua tempat: navigasi akhir section
 (`form_sections.nextAction`) dan branching per option
 (`form_options.branchAction`).
+
+`FormEventMode` hanya dipakai oleh satu kolom: `forms.eventMode` (info
+Event di halaman publik Form Event).
 
 ### Format ID Modul Form
 
@@ -4347,6 +4357,16 @@ penerimaan response, pengaturan responder, dan tampilan/tema form.
 | `eventId` | String | `nullable` | - | `event-20261020-ab12cd` | ID Event terkait (khusus `type = EVENT`). ⚠️ **Bukan FK sungguhan** - model `Event` belum ada, lihat catatan modul. Kolom fisik: `event_id`. |
 | `eventNameSnapshot` | VarChar | `nullable` | - | `Webinar Data Science 2026` | Nama Event saat dikaitkan, buat info kalau Event-nya dihapus. Kolom fisik: `event_name_snapshot`. |
 | `showOnEventPage` | Boolean | `NOT NULL` | `true` | `true` | Tampil/tidaknya form di halaman Event - terpisah dari status Publish, dan hanya berlaku untuk `type = EVENT` (sesuai komentar developer). Kolom fisik: `show_on_event_page`. |
+| `eventTitle` | VarChar(200) | `nullable` | - | `Hackathon Data Science 2026` | Judul besar di halaman publik Event - **beda dari `title`** (judul form), sesuai komentar developer. Khusus `type = EVENT`. Kolom fisik: `event_title`. |
+| `eventDescription` | Text | `nullable` | - | `Kompetisi analisis data selama 2 hari untuk mahasiswa dan fresh graduate.` | Isi tab "Deskripsi" di halaman publik Event. Kolom fisik: `event_description`. |
+| `eventStartAt` | Timestamp(6) | `nullable` | - | `2026-11-20T09:00:00Z` | Waktu Event mulai. Kolom fisik: `event_start_at`. |
+| `eventEndAt` | Timestamp(6) | `nullable` | - | `2026-11-21T17:00:00Z` | Waktu Event selesai. Kolom fisik: `event_end_at`. |
+| `eventMode` | Enum `FormEventMode` | `nullable` | - | `HYBRID` | Mode pelaksanaan Event: `ONLINE`, `OFFLINE`, atau `HYBRID`. Kolom fisik: `event_mode`. |
+| `eventLocation` | VarChar(255) | `nullable` | - | `Online (Zoom)` | Lokasi Event. Sesuai komentar developer, isinya bisa `"Online"`, nama tempat, atau link platform. Kolom fisik: `event_location`. |
+| `eventOrganizer` | VarChar(150) | `nullable` | - | `TemuDataku` | Penyelenggara Event. Kolom fisik: `event_organizer`. |
+| `eventCategoryLabel` | VarChar(80) | `nullable` | - | `Hackathon` | Label kategori Event yang tampil di halaman publik (mis. "Hackathon"). ⚠️ **Bukan** `categoryId` / `form_categories` (jenis form) - ini teks bebas tanpa FK, sesuai komentar developer. Kolom fisik: `event_category_label`. |
+| `eventTimeline` | JsonB | `nullable` | - | `[{"id":"t1","title":"Pembukaan","date":"2026-11-20","time":"09.00 - 12.00 WIB"}]` | Daftar rangkaian acara. Bentuk (komentar developer): `[{ id, title, description?, date? "YYYY-MM-DD", time? "09.00 - 12.00 WIB" }]`, **maks 30 item**. Kolom fisik: `event_timeline`. |
+| `eventFaqs` | JsonB | `nullable` | - | `[{"id":"f1","question":"Apakah gratis?","answer":"Ya, gratis."}]` | Daftar FAQ Event. Bentuk (komentar developer): `[{ id, question, answer }]`, **maks 30 item**. Kolom fisik: `event_faqs`. |
 | `acceptingResponses` | Boolean | `NOT NULL` | `true` | `true` | Switch manual penerimaan response - **beda dari `status`** (form bisa `PUBLISHED` tapi tidak menerima response). Kolom fisik: `accepting_responses`. |
 | `responseLimitEnabled` | Boolean | `NOT NULL` | `false` | `true` | `true` = batas jumlah response aktif (nilainya di `responseLimit`). |
 | `responseLimit` | Int | `nullable` | - | `100` | Batas maksimal response final. Relevan kalau `responseLimitEnabled = true`. |
@@ -4397,6 +4417,17 @@ Keduanya independen - form bisa `PUBLISHED` tapi sudah tidak menerima
 response karena kuota habis atau periode berakhir. `submittedResponseCount`
 sengaja disimpan sebagai counter (bukan dihitung ulang dari
 `form_responses`) supaya pengecekan limit bisa atomic.
+
+**Info Event (`event*`)**: ke-10 kolom berawalan `event` (kecuali `eventId`
+dan `eventNameSnapshot` yang sudah ada sebelumnya) menyimpan konten halaman
+publik Form Event. Semuanya `nullable` tanpa default, dan menurut komentar
+developer hanya berlaku untuk `type = EVENT`; **tidak ada constraint di
+database** yang melarang kolom ini terisi di form `NON_EVENT`, jadi
+pembatasannya dijaga kode aplikasi. Batas maksimal 30 item pada
+`eventTimeline` dan `eventFaqs` serta bentuk JSON-nya juga tidak divalidasi
+database. Jangan tertukar: `eventCategoryLabel` (teks bebas untuk tampilan
+Event, mis. "Hackathon") berbeda dari `categoryId` (jenis form, FK ke
+`form_categories`, mis. "Pendaftaran").
 
 ---
 
@@ -4767,10 +4798,10 @@ masih dipakai form (termasuk yang sudah diarsipkan) tidak bisa dihapus.
 
 ---
 
-*(Modul **Form** sudah lengkap dengan ini - 9 tabel (5.117a-5.117i) dan 7
+*(Modul **Form** sudah lengkap dengan ini - 9 tabel (5.117a-5.117i) dan 8
 enum baru (`FormType`, `FormStatus`, `FormResponderAccess`,
 `FormNavigationAction`, `FormItemType`, `FormOptionKind`,
-`FormResponseStatus`). Penomoran memakai sufiks huruf (`5.117a` dst.)
+`FormResponseStatus`, `FormEventMode`). Penomoran memakai sufiks huruf (`5.117a` dst.)
 supaya nomor section setelahnya (5.118 dst.) tidak bergeser.)*
 
 ## Modul Pendukung (Notifikasi & Utilitas)
@@ -5016,6 +5047,12 @@ relevan untuk ditindaklanjuti tim, bukan cuma catatan sepintas:
   di skema, dan ada komentar `TODO` di skema aslinya untuk menambahkan
   relasinya. Selama belum ada, integritas `eventId` (dan `eventNameSnapshot`)
   sepenuhnya dijaga di kode aplikasi.
+- Kolom info Event di `forms` (`eventTitle`, `eventDescription`,
+  `eventStartAt`, `eventEndAt`, `eventMode`, `eventLocation`,
+  `eventOrganizer`, `eventCategoryLabel`, `eventTimeline`, `eventFaqs`)
+  hanya bermakna untuk `type = EVENT`, tapi tidak ada constraint database
+  yang menegakkannya; isi JSON `eventTimeline`/`eventFaqs` (maks 30 item)
+  juga hanya dijaga kode aplikasi.
 - `form_categories.type` dan `forms.type` harus sama, tapi tidak ada
   constraint di database yang memeriksanya (5.117i) - dijaga di kode
   aplikasi (`createForm`, `duplicateForm`).
@@ -5025,6 +5062,6 @@ Dokumen ini tidak mencakup hal-hal di luar apa yang tertulis di
 level PostgreSQL (kalau ada) berada di luar cakupan, karena tidak
 terrepresentasi di Prisma schema.
 
-Terakhir diperbarui mengikuti `schema.prisma` per penambahan jenis form
-(`5.117i` `form_categories` dan kolom `forms.categoryId`) - total **135 tabel**
-dan **31 enum**.
+Terakhir diperbarui mengikuti `schema.prisma` per penambahan info Event di
+form (10 kolom `event*` di `forms`, 5.117a, dan enum `FormEventMode`) -
+total **135 tabel** dan **32 enum**.

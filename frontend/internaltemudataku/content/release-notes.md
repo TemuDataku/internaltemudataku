@@ -31,6 +31,28 @@ Aturan singkat:
   angka belakang (1.0.**1**) kalau hanya penjelasan fungsi yang disesuaikan, dan angka depan (**2**.0.0)
   kalau ada perombakan struktur besar.
 
+## v1.4.0 — 2026-11-04 — Info Event di Form Event
+
+Form Event sekarang menyimpan info Event untuk halaman publik langsung di tabel `forms`: judul, deskripsi, jadwal, mode, lokasi, penyelenggara, label kategori, timeline, dan FAQ. Total sekarang 135 tabel dan 32 enum.
+
+### Ditambahkan
+
+- Kolom `eventTitle` di tabel `forms`: judul besar di halaman publik Event (berbeda dari judul form).
+- Kolom `eventDescription` di tabel `forms`: isi tab "Deskripsi" di halaman publik Event.
+- Kolom `eventStartAt` dan `eventEndAt` di tabel `forms`: waktu Event mulai dan selesai.
+- Kolom `eventMode` di tabel `forms`: mode pelaksanaan Event (`ONLINE`, `OFFLINE`, atau `HYBRID`).
+- Kolom `eventLocation` di tabel `forms`: lokasi Event; bisa berisi "Online", nama tempat, atau link platform.
+- Kolom `eventOrganizer` di tabel `forms`: penyelenggara Event.
+- Kolom `eventCategoryLabel` di tabel `forms`: label kategori Event untuk tampilan (mis. "Hackathon"). Teks bebas, tidak terhubung ke `form_categories` (jenis form).
+- Kolom `eventTimeline` di tabel `forms`: rangkaian acara dalam bentuk JSON, maksimal 30 item (id, judul, deskripsi, tanggal, jam).
+- Kolom `eventFaqs` di tabel `forms`: FAQ Event dalam bentuk JSON, maksimal 30 item (id, pertanyaan, jawaban).
+- Enum baru `FormEventMode`: `ONLINE`, `OFFLINE`, `HYBRID`.
+
+### Diubah
+
+- Angka total di dokumentasi menjadi 135 tabel dan 32 enum.
+- Dokumentasi modul Form: `forms` mencatat 10 kolom info Event beserta bentuk JSON-nya, daftar enum modul Form bertambah menjadi 8 (`FormEventMode`), dan catatan bahwa kolom info Event hanya bermakna untuk `type = EVENT` tetapi tidak dijaga constraint database.
+
 ## v1.3.0 — 2026-10-28 — Jenis Form
 
 Form sekarang dikelompokkan berdasarkan jenis (mis. Pendaftaran, Presensi, Feedback), terpisah untuk Form Event dan Form Non-Event. Total sekarang 135 tabel dan 31 enum.

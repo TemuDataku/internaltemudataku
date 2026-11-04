@@ -5320,6 +5320,86 @@
         "nullable": false
       },
       {
+        "name": "eventTitle",
+        "type": "String",
+        "pk": false,
+        "fk": null,
+        "unique": false,
+        "nullable": true
+      },
+      {
+        "name": "eventDescription",
+        "type": "String",
+        "pk": false,
+        "fk": null,
+        "unique": false,
+        "nullable": true
+      },
+      {
+        "name": "eventStartAt",
+        "type": "DateTime",
+        "pk": false,
+        "fk": null,
+        "unique": false,
+        "nullable": true
+      },
+      {
+        "name": "eventEndAt",
+        "type": "DateTime",
+        "pk": false,
+        "fk": null,
+        "unique": false,
+        "nullable": true
+      },
+      {
+        "name": "eventMode",
+        "type": "FormEventMode",
+        "pk": false,
+        "fk": null,
+        "unique": false,
+        "nullable": true
+      },
+      {
+        "name": "eventLocation",
+        "type": "String",
+        "pk": false,
+        "fk": null,
+        "unique": false,
+        "nullable": true
+      },
+      {
+        "name": "eventOrganizer",
+        "type": "String",
+        "pk": false,
+        "fk": null,
+        "unique": false,
+        "nullable": true
+      },
+      {
+        "name": "eventCategoryLabel",
+        "type": "String",
+        "pk": false,
+        "fk": null,
+        "unique": false,
+        "nullable": true
+      },
+      {
+        "name": "eventTimeline",
+        "type": "Json",
+        "pk": false,
+        "fk": null,
+        "unique": false,
+        "nullable": true
+      },
+      {
+        "name": "eventFaqs",
+        "type": "Json",
+        "pk": false,
+        "fk": null,
+        "unique": false,
+        "nullable": true
+      },
+      {
         "name": "acceptingResponses",
         "type": "Boolean",
         "pk": false,
