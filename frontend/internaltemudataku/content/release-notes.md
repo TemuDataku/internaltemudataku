@@ -31,6 +31,21 @@ Aturan singkat:
   angka belakang (1.0.**1**) kalau hanya penjelasan fungsi yang disesuaikan, dan angka depan (**2**.0.0)
   kalau ada perombakan struktur besar.
 
+## v1.5.0 — 2026-11-11 — Riwayat Login
+
+Penambahan tabel riwayat login user: tiap login dicatat lengkap dengan metode, portal, role saat login, IP, dan user agent. Total sekarang 136 tabel dan 34 enum.
+
+### Ditambahkan
+
+- Tabel `login_history`: riwayat login user (metode, portal, snapshot role saat login, IP, user agent, dan waktu login). Berelasi ke `users` dan ikut terhapus kalau user dihapus.
+- Enum baru `LoginMethod`: `PASSWORD`, `GOOGLE`.
+- Enum baru `LoginPortal`: `WEB` (LoginModal di website utama) dan `AFFILIATOR` (halaman login/register affiliator).
+
+### Diubah
+
+- Angka total di dokumentasi menjadi 136 tabel dan 34 enum.
+- Dokumentasi modul User & Role: `login_history` ditambahkan sebagai 5.3d, dan tabel `users` mencatat `login_history` sebagai tabel yang menunjuk ke `users`.
+
 ## v1.4.0 — 2026-11-04 — Info Event di Form Event
 
 Form Event sekarang menyimpan info Event untuk halaman publik langsung di tabel `forms`: judul, deskripsi, jadwal, mode, lokasi, penyelenggara, label kategori, timeline, dan FAQ. Total sekarang 135 tabel dan 32 enum.

@@ -6242,6 +6242,77 @@
     ]
   },
   {
+    "table": "login_history",
+    "model": "LoginHistory",
+    "module": "User & Role",
+    "columns": [
+      {
+        "name": "id",
+        "type": "String",
+        "pk": true,
+        "fk": null,
+        "unique": false,
+        "nullable": false
+      },
+      {
+        "name": "userId",
+        "type": "String",
+        "pk": false,
+        "fk": "users",
+        "unique": false,
+        "nullable": false
+      },
+      {
+        "name": "method",
+        "type": "LoginMethod",
+        "pk": false,
+        "fk": null,
+        "unique": false,
+        "nullable": false
+      },
+      {
+        "name": "portal",
+        "type": "LoginPortal",
+        "pk": false,
+        "fk": null,
+        "unique": false,
+        "nullable": false
+      },
+      {
+        "name": "roles",
+        "type": "String[]",
+        "pk": false,
+        "fk": null,
+        "unique": false,
+        "nullable": false
+      },
+      {
+        "name": "ipAddress",
+        "type": "String",
+        "pk": false,
+        "fk": null,
+        "unique": false,
+        "nullable": true
+      },
+      {
+        "name": "userAgent",
+        "type": "String",
+        "pk": false,
+        "fk": null,
+        "unique": false,
+        "nullable": true
+      },
+      {
+        "name": "loggedInAt",
+        "type": "DateTime",
+        "pk": false,
+        "fk": null,
+        "unique": false,
+        "nullable": false
+      }
+    ]
+  },
+  {
     "table": "mentor_profiles",
     "model": "MentorProfile",
     "module": "Mentoring & Booking",
