@@ -1,0 +1,45 @@
+.learn .resource {
+  display: flex;
+  align-items: center;
+}
+.learn .studyGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(330px, 32%);
+  align-items: start;
+  gap: clamp(24px, 3.5vw, 56px);
+  padding-bottom: 60px;
+}
+.learn .media :is(video, iframe, img) {
+  width: 100%;
+  border-radius: 18px;
+  background: #f2f5fa;
+}
+.learn .media video {
+  aspect-ratio: 16/9;
+  background: #101a3c;
+}
+.learn .media iframe {
+  height: 65vh;
+  border: 1px solid var(--rule);
+}
+.learn .media img {
+  height: clamp(220px, 32vh, 380px);
+  padding: 24px;
+  object-fit: contain;
+}
+.learn .media a {
+  margin-top: 12px;
+  width: fit-content;
+  overflow-wrap: anywhere;
+}
+.learn .resource {
+  padding: 22px;
+  border: 1px solid #bee6d5;
+  background: #eaf8f1;
+  color: var(--green);
+  border-radius: 16px;
+  gap: 16px;
+}
+.learn .resource:hover {
+  background: #cff1e0;
+}

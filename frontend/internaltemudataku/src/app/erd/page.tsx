@@ -1,3 +1,6 @@
+import { redirect } from "next/navigation";
+import { erdSession } from "@/features/auth/session";
+import Login from "@/features/auth/Login";
 import ErdViewer from "./ErdViewer";
 import { fetchLiveSchema } from "@/lib/erd/fetch-schema";
 import { loadReleaseNotes } from "@/lib/erd/load-release-notes";
@@ -15,10 +18,10 @@ export const metadata = {
 };
 
 export default async function ErdPage() {
-  const [result, releaseNotes] = await Promise.all([
-    fetchLiveSchema(),
-    loadReleaseNotes(),
-  ]);
+  const status = await erdSession();
+  if (status === 403) redirect("/");
+  if (status !== 200) return <Login destination="/erd" unavailable={status === 503} />;
+  const [result, releaseNotes] = await Promise.all([fetchLiveSchema(), loadReleaseNotes()]);
   return (
     <ErdViewer
       initialTables={result.tables}
