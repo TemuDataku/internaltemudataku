@@ -23,6 +23,7 @@ import {
   ROW_H,
 } from "@/lib/erd/erd-engine";
 import styles from "./erd.module.css";
+import { logout } from '@/features/auth/actions';
 import ThemeToggle from "./ThemeToggle";
 import DocPanel from "./DocPanel";
 import ReleaseCard, { VersionPill } from "./ReleaseCard";
@@ -364,7 +365,12 @@ export default function ErdViewer({
               &middot; {relations.length} relasi
             </div>
           </div>
-          <ThemeToggle />
+          <div className="flex flex-col items-end gap-1">
+            <ThemeToggle />
+            <form action={logout}>
+              <button className="cursor-pointer text-xs hover:text-erd-accent">Keluar</button>
+            </form>
+          </div>
         </div>
 
         <div

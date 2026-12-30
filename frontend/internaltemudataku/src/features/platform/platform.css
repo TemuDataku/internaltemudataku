@@ -1,0 +1,289 @@
+.platform main {
+  padding-bottom: 90px;
+}
+.platform .heading,
+.platform .line {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.platform fieldset {
+  min-width: 0;
+  padding-top: 32px;
+}
+.platform .welcome {
+  margin-top: 0;
+}
+.platform .welcome h1 {
+  font-size: clamp(29px, 3.5vw, 50px);
+  text-wrap: balance;
+}
+.platform .welcome h1,
+.platform .pathCard,
+.platform .line {
+  overflow-wrap: anywhere;
+}
+.platform .pathGrid,
+.platform .studyGrid,
+.platform main details {
+  margin-block: 24px;
+}
+.platform h2:not(.heading h2) {
+  margin-block: 24px;
+}
+.platform .tools {
+  position: relative;
+}
+.platform .account {
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+.platform .account b {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #d9f7e6;
+  color: var(--green);
+  font-size: 15px;
+}
+.platform .userInfo {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 12px);
+  width: min(290px, 86vw);
+  background: white;
+  box-shadow: 0 12px 32px #141f451a;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+.platform .userInfo form {
+  border-top: 1px solid var(--rule);
+  margin-top: 16px;
+  padding-top: 14px;
+}
+.platform .link.backLink {
+  min-height: 44px;
+  gap: 6px;
+  margin-left: -5px;
+  color: var(--blue);
+}
+.platform .backLink + .heading {
+  margin-top: 12px;
+}
+.platform .accessDialog {
+  width: min(460px, 92%);
+  box-shadow: 0 16px 56px #141f4526;
+}
+.platform .accessDialog article {
+  padding: clamp(20px, 5vw, 28px);
+}
+.platform .accessDialog h2 {
+  margin: 0;
+  font-size: 24px;
+}
+.platform .accessDialog p {
+  margin: 12px 0 20px;
+}
+.platform .accessActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 24px;
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+  color: var(--blue);
+}
+.platform .accessActions .link {
+  min-height: 44px;
+  padding-inline: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 6px;
+  outline-color: currentColor;
+}
+.platform .accessActions .link:not(.cancel) {
+  color: var(--blue);
+}
+.platform .sectionTabs {
+  margin-block: 22px;
+}
+.platform .sectionTabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.platform .pathCard .meta {
+  margin-top: 16px;
+}
+.platform .line > :not(.end, .tile) {
+  min-width: 0;
+}
+.platform .erdResource { margin-block: 24px; }
+.platform .erdResource:hover { border-color: var(--green); }
+.platform .erdResource > span:nth-child(2) { flex: 1 1 200px; }
+.platform .erdResource .tile { color: var(--green); background: #eaf8f1; }
+.platform .studyGrid {
+  display: grid;
+  grid-template-columns: minmax(230px, 1fr) minmax(0, 2fr);
+  gap: 24px;
+  align-items: start;
+}
+.platform .studyGrid [aria-current="true"],
+.platform [role="status"] {
+  background: #eaf8f1;
+  color: var(--green);
+}
+.platform [role="status"] {
+  padding: 14px;
+  border-radius: 14px;
+  position: sticky;
+  top: 8px;
+  z-index: 3;
+}
+.platform details {
+  padding: 20px;
+  background: #f6f8fc;
+  border-radius: 16px;
+}
+.platform summary {
+  font-weight: 600;
+  color: var(--blue);
+}
+.platform fieldset form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin: 16px 0;
+}
+.platform article form,
+.platform label {
+  width: 100%;
+}
+.platform :is(input:not([type="checkbox"]), select, textarea) {
+  border: 1px solid #ced6e6;
+  padding: 10px;
+  border-radius: 10px;
+  max-width: 100%;
+  background: white;
+}
+.platform label :is(input:not([type="checkbox"]), textarea) {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+@media (max-width: 760px) {
+  .platform .studyGrid {
+    grid-template-columns: 1fr;
+  }
+  .platform fieldset {
+    padding-top: 18px;
+  }
+  .platform article {
+    padding: 18px;
+  }
+}
+
+.platform .badgeShelf {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  padding: 18px 14px;
+  background: linear-gradient(125deg, #fffaeb, #fffdf6);
+  border-color: #f4e4b5;
+}
+.platform .badgeShelf:hover { border-color: #d9ac40; }
+.platform .badgeShelf span {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.platform .badgeShelf img { margin: 0 auto 8px; width: 76px; }
+.platform .badgeShelf span:only-child { font-size: 16px; }
+.platform .badgeShelf span:only-child img { width: 84px; }
+.platform .awardCard, .platform .awardCard .pathBody {
+  display: flex;
+  flex-direction: column;
+}
+.platform .awardCard .pathBody { flex: 1; }
+.platform .awardArt {
+  display: grid;
+  place-items: center;
+  position: relative;
+  padding: 30px 0 18px;
+  background: radial-gradient(circle at 50% 65%, #fff, #f0f4fc);
+}
+.platform .awardArt img { width: 112px; filter: drop-shadow(0 6px 6px #14204820); }
+.platform .awardArt span {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.platform [data-earned="true"] .awardArt {
+  background: radial-gradient(circle at 50% 65%, #fffbe6, #d9f7e6);
+}
+.platform [data-earned="true"] :is(.awardArt span, .pathBody b) {
+  color: var(--green);
+}
+.platform .awardCard h3 { margin-top: 4px; overflow-wrap: anywhere; }
+.platform .awardCard .pathBody p { margin: 8px 0 16px; font-size: 15px; }
+.platform .awardCard .pathBody > :last-child { margin-top: auto; }
+.platform .awardCard progress { margin-top: 8px; }
+.platform .history .line { overflow-wrap: anywhere; }
+.platform .history .line > b { margin-left: auto; }
+.platform .history .line p { margin-top: 8px; white-space: pre-wrap; }
+.platform .reviewRequest b { flex: 1 1 200px; }
+.platform .reviewRequest button { min-height: 42px; padding: 0 8px; }
+
+.platform .badgeTools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.platform .badgeTools input { max-width: 300px; }
+.platform .badgeRow > span:first-of-type { flex: 1 1 190px; overflow-wrap: anywhere; }
+.platform .badgeRow small { display: block; }
+.platform .badgeStatus { padding: 4px 10px; border-radius: 20px; font-size: 13px; background: #eef1f7; }
+.platform .badgeStatus[data-active=true] { color: var(--green); background: #eaf8f1; }
+.platform .badgeEdit { align-items: start; gap: 24px; }
+.platform .badgeEdit form { padding: clamp(16px,3vw,28px); display: grid; min-width: 0; }
+.platform .badgeEdit :is(label, .accessActions) { margin: 0; }
+.platform .badgeEdit select { display: block; }
+.platform .badgeEdit aside { position: sticky; top: 100px; min-width: 0; overflow-wrap: anywhere; }
+.platform .badgeEdit .awardCard { margin-top: 12px; }
+.platform .badgeEdit .pathBody p { margin: 10px 0; }
+.platform .badgeEdit .badgeIcons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(56px,1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.platform .badgeIcons button {
+  display: grid;
+  place-items: center;
+  position: relative;
+  border-radius: 12px;
+  border: 1px solid var(--rule);
+  padding: 6px;
+}
+.platform .badgeIcons button:hover { background: #f3f6fc; }
+.platform .badgeIcons button[aria-pressed=true] { background: #eaf8f1; border-color: var(--green); }
+.platform .badgeIcons svg { position: absolute; bottom: -3px; right: -3px; background: var(--green); color: white; border-radius: 100%; }
+@media (max-width: 760px) {
+  .platform .badgeEdit aside { position: static; }
+  .platform .badgeRow .link { margin-left: auto; }
+  .platform .badgeTools input { max-width: 100%; }
+}

@@ -1,0 +1,166 @@
+.learn {
+  --ink: #141f45;
+  --blue: #253978;
+  --green: #08764d;
+  --rule: #e2e6ee;
+  --muted: #5c6681;
+  color-scheme: light;
+  min-height: 100dvh;
+  background: white;
+  color: var(--ink);
+  font: 400 16px/1.5 Ubuntu, sans-serif;
+}
+.learn :is(button,summary,select) { cursor: pointer; }
+.learn :focus-visible { outline: 3px solid #0bae6b; outline-offset: 3px; }
+.learn button:disabled { cursor: default; opacity: .55; }
+.learn svg { flex-shrink: 0; stroke-width: 1.9; }
+.learn .wrap { width: min(1240px, 89%); margin: auto; }
+.learn header { border-bottom: 1px solid var(--rule); position: relative; z-index: 2; background: white; }
+.learn :is(.top,nav,.tools,.account,.heading,.between,.line,.link,.primary,.hint,.chips,footer,.end,.meta span,.meta b) { display: flex; align-items: center; }
+.learn :is(.top,.heading,.between,footer) { justify-content: space-between; }
+.learn .top { min-height: 82px; gap: 20px; }
+.learn nav { gap: clamp(20px,2.5vw,44px); font-weight: 500; font-size: 15px; align-self: stretch; color: #46506a; }
+.learn nav button { height: 100%; position: relative; }
+.learn nav button:is(:hover,[aria-current]) { color: var(--green); }
+.learn nav button[aria-current]::after { position: absolute; content: ""; bottom: 0; height: 4px; background: #0bae6b; inset-inline: 0; border-radius: 4px 4px 0 0; }
+.learn .tools { gap: 6px; }
+.learn .icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; }
+.learn .icon svg { width: 22px; }
+.learn .icon:hover { background: #eef1f7; }
+.learn .notice { position: relative; }
+.learn .notice::after { content: ""; position: absolute; top: 6px; right: 8px; background: #ef624a; width: 10px; height: 10px; border: 2px solid white; border-radius: 50%; }
+.learn .account { gap: 9px; margin-left: 10px; padding-left: 22px; border-left: 1px solid var(--rule); }
+.learn .account img { border-radius: 50%; }
+.learn .mobile { display: none; }
+.learn .welcome {
+  margin-top: 32px;
+  position: relative;
+  overflow: hidden;
+  background: #fff0b0;
+  border-radius: 28px;
+  padding: 28px 51% 28px 5%;
+  min-height: clamp(286px,24vw,346px);
+  display: flex; flex-direction: column; align-items: start; justify-content: center;
+}
+.learn .welcome::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 51%;
+  aspect-ratio: 1.8;
+  max-height: 100%;
+  background:
+    url("/learning/dito-belajar.webp") 26% bottom / auto 94% no-repeat,
+    radial-gradient(ellipse 36% 65% at 39% 122%, #39af79, #7fe4a4 99.5%, transparent 100%),
+    radial-gradient(ellipse 47% 85% at 72% 101%, #085b4a, #159964 76%, #2db475 99.5%, transparent 100%);
+}
+.learn h1,.learn h2,.learn h3 { font-weight: 700; line-height: 1.2; letter-spacing: -.03em; }
+.learn h1 { font-size: clamp(30px,3vw,42px); }
+.learn .welcome h1 { color: #182c65; font-size: clamp(43px,4.3vw,62px); letter-spacing: -.045em; }
+.learn .welcome h1 span { font-size: .82em; }
+.learn .welcome p { font-size: clamp(16px,1.38vw,20px); margin: 10px 0 28px; overflow-wrap: anywhere; }
+.learn .primary { gap: 14px; padding: 14px 24px; background: var(--blue); color: white; border-radius: 999px; font-weight: 500; justify-content: center; }
+.learn .primary:hover { background: #1c2c5e; }
+.learn .heading { gap: 12px; margin: 38px 0 20px; }
+.learn h2 { font-size: clamp(24px,2.1vw,30px); }
+.learn h3 { font-size: clamp(19px,1.55vw,22px); }
+.learn .link { font-size: 15px; gap: 9px; color: var(--green); font-weight: 500; }
+.learn .link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.learn .link:is(.cancel,.signOut) { color: #bc2938; outline-color: currentColor; }
+.learn .pathGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(16px,1.8vw,26px); }
+.learn :is(.pathCard,.box) { border: 1px solid var(--rule); border-radius: 21px; overflow: hidden; background: white; box-shadow: 0 4px 12px #14204806; }
+.learn .pathCard { text-align: left; transition: transform .2s, box-shadow .2s; }
+.learn .pathCard:hover { transform: translateY(-4px); box-shadow: 0 10px 22px #14204813; }
+.learn .general { background: #a6e6c7 url("/learning/general.webp"); }
+.learn .division { background: #d2bbff url("/learning/division.webp"); }
+.learn .role { background: #93d5ff url("/learning/role.webp"); }
+.learn .art,.learn .cover { aspect-ratio: 3.04; background-size: cover; background-position: center; padding: 14px; }
+.learn .art span { display: inline-block; padding: 4px 12px; border-radius: 24px; background: #fffffff2; font-weight: 500; font-size: 13px; }
+.learn .pathBody { padding: 20px 22px 23px; }
+.learn .meta { font-size: 14px; margin: 17px 0 9px; color: var(--muted); }
+.learn .meta span,.learn .meta b { gap: 7px; }
+.learn .meta b { color: var(--green); }
+.learn progress { display: block; height: 8px; width: 100%; border: none; appearance: none; border-radius: 99px; overflow: hidden; background: #eef1f7; }
+.learn progress::-webkit-progress-bar { background: #eef1f7; }
+.learn progress::-webkit-progress-value { border-radius: 99px; background: #0bae6b; }
+.learn progress::-moz-progress-bar { background: #0bae6b; }
+.learn .split { display: grid; grid-template-columns: 1.8fr 1fr; gap: 32px; }
+.learn .line { gap: 14px; padding: 18px 20px; width: 100%; text-align: left; }
+.learn .line + .line { border-top: 1px solid var(--rule); }
+.learn button.line:not(:disabled):hover { background: #f4f9fa; }
+.learn .end { gap: 5px; margin-left: auto; font-size: 14px; color: var(--muted); }
+.learn :is(.tile,.medal) { display: grid; place-items: center; width: 46px; height: 46px; flex-shrink: 0; border-radius: 14px; background: #edf2ff; color: var(--blue); }
+.learn .medal { background: #ffeab0; color: #a45105; width: 62px; height: 62px; border-radius: 50%; }
+.learn .badgeBox { background: #fffaeb; border-color: #f7e9bf; padding-block: 26px; }
+.learn .cover { display: grid; place-items: center; color: white; background-blend-mode: multiply; background-color: #344768; }
+.learn .cover svg { filter: drop-shadow(0 3px 10px #0005); }
+.learn small,.learn footer { display: block; color: var(--muted); font-size: 14px; margin-top: 4px; }
+.learn footer { display: flex; margin-top: 48px; padding: 24px 0; border-top: 1px solid var(--rule); }
+.learn .chips { flex-wrap: wrap; gap: 9px; }
+.learn .chips button { padding: 9px 16px; border-radius: 99px; border: 1px solid #ccd4e4; font-weight: 500; font-size: 14px; }
+.learn .chips button:hover { background: #eaf8f1; }
+.learn .chips button[aria-pressed=true] { background: var(--blue); border-color: var(--blue); color: white; }
+.learn :is(.intro,.pathBody p,.manage p,article p,.box > p) { color: var(--muted); margin: 16px 0; line-height: 1.65; overflow-wrap: anywhere; }
+.learn .box > p { padding-inline: 20px; }
+.learn .manage { padding: 28px; margin-top: 22px; }
+.learn .manage progress { max-width: 50%; margin-left: auto; }
+.learn dialog { margin: auto; width: min(560px,94%); max-height: 88dvh; background: white; color: inherit; border-radius: 24px; overscroll-behavior: contain; }
+.learn dialog::backdrop { background: #101c3e66; backdrop-filter: blur(4px); }
+.learn article { padding: 34px; }
+.learn .close { float: right; margin: -8px -10px 0 8px; }
+.learn article h2 { margin: 8px 0 22px; }
+.learn :is(article,.manage) .line { padding-inline: 0; border-bottom: 1px solid var(--rule); border-top: 0; }
+.learn :is(article,.manage) .primary { margin-top: 22px; }
+.learn :is(.hint,.lesson) { background: #eef1f7; padding: 18px; border-radius: 14px; margin: 18px 0; gap: 14px; }
+.learn .lesson p { margin: 0 0 12px; }
+.learn label { display: block; font-weight: 500; margin-top: 16px; }
+.learn :is(input:not([type=checkbox]),select,textarea) { border: 1px solid #c4cdde; padding: 12px; border-radius: 10px; background: white; width: 100%; margin-block: 8px; font-weight: 400; }
+.learn .manage :is(select,input[type=date]) { width: auto; max-width: 100%; margin: 0 0 0 auto; }
+.learn .manage .line { flex-wrap: wrap; }
+.learn .manage label:not(.line) select { display: block; margin: 10px 0; }
+.learn details { border-bottom: 1px solid var(--rule); padding-block: 18px; }
+.learn summary { font-weight: 500; }
+@media(max-width:1050px) {
+  .learn .wrap { width: 93%; }
+  .learn .pathBody .between { gap: 6px; }
+  .learn .art span { padding: 3px 9px; font-size: 12px; }
+  .learn .pathBody { padding: 16px; }
+  .learn nav { gap: 14px; font-size: 14px; }
+}
+@media(max-width:900px) {
+  .learn .top { min-height: 70px; gap: 10px; }
+  .learn .mobile { display: grid; }
+  .learn .tools { margin-left: auto; }
+  .learn .top nav:not(.expanded) { display: none; }
+  .learn nav.expanded { position: absolute; inset: 100% 0 auto; display: grid; background: white; padding: 20px; box-shadow: 0 10px 18px #121f4514; }
+  .learn nav button { text-align: left; padding: 10px; }
+  .learn .welcome { min-height: 250px; }
+  .learn .split { grid-template-columns: 1fr; gap: 0; }
+  .learn .pathGrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:660px) {
+  .learn .wrap { width: calc(100% - 32px); }
+  .learn .top { gap: 0; }
+  .learn .line b { overflow-wrap: anywhere; }
+  .learn .meta { margin-top: 12px; }
+  .learn .tools { gap: 0; }
+  .learn .account { padding-left: 8px; margin-left: 2px; }
+  .learn .account svg { display: none; }
+  .learn .top img[alt=TemuDataku] { width: 87px; }
+  .learn .welcome { padding: 24px 22px 0; margin-top: 18px; border-radius: 22px; }
+  .learn .welcome::after { position: static; width: min(100%, 360px); align-self: end; margin: 8px -22px 0 0; }
+  .learn .welcome h1 { font-size: 36px; }
+  .learn .welcome p { max-width: 100%; margin: 6px 0 15px; font-size: 15px; }
+  .learn .primary { padding: 12px 16px; font-size: 14px; gap: 8px; }
+  .learn .pathGrid { grid-template-columns: 1fr; gap: 20px; }
+  .learn .heading { margin: 28px 0 16px; flex-wrap: wrap; }
+  .learn h2 { font-size: 21px; }
+  .learn .link { font-size: 13px; gap: 4px; }
+  .learn .line { font-size: 14px; padding: 14px; gap: 9px; }
+  .learn :is(.end,small,footer) { font-size: 12px; }
+  .learn .tile { display: none; }
+  .learn :is(.manage,article) { padding: 20px; }
+  .learn .manage :is(select,input[type=date]) { margin: 0; }
+  .learn footer { gap: 14px; flex-wrap: wrap; }
+}

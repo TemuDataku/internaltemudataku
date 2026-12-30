@@ -1,0 +1,158 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Permission {
+  PARTICIPANT
+  EDITOR
+  ADMIN
+}
+
+enum Decision {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Member {
+  id         String       @id @db.Uuid
+  name       String
+  position   String
+  profilePosition String?
+  profileDivision String?
+  division   String?
+  permission Permission   @default(PARTICIPANT)
+  batch      String?
+  grants     Grant[]
+  reads      Progress[]
+  work       Submission[]
+  badges     Badge[]
+}
+
+model BadgeDefinition {
+  code        String  @id
+  name        String  @unique
+  description String
+  icon        String
+  rule        String
+  courseId    String? @db.Uuid
+  course      Course? @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  target      Int?
+  active      Boolean @default(true)
+  version     Int     @default(1)
+  awards      Badge[]
+}
+
+model Badge {
+  definition BadgeDefinition @relation(fields: [code], references: [code])
+  memberId String   @db.Uuid
+  member   Member   @relation(fields: [memberId], references: [id])
+  code     String
+  earnedAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@id([memberId, code])
+}
+
+model Course {
+  id         String       @id @default(uuid()) @db.Uuid
+  title      String
+  category   String
+  division   String?
+  sequential Boolean      @default(false)
+  lessons    Lesson[]
+  grants     Grant[]
+  projects   Assignment[]
+  badgeDefinitions BadgeDefinition[]
+
+  @@unique([category, title])
+}
+
+model Lesson {
+  id        String     @id @default(uuid()) @db.Uuid
+  courseId  String     @db.Uuid
+  course    Course     @relation(fields: [courseId], references: [id])
+  ordinal   Int
+  title     String
+  body      String
+  kind      String
+  link      String?
+  version   Int        @default(1)
+  revisions Revision[]
+  reads     Progress[]
+  asset     Asset?
+
+  @@unique([courseId, ordinal])
+}
+
+model Asset {
+  lessonId String @id @db.Uuid
+  lesson   Lesson @relation(fields: [lessonId], references: [id])
+  mime     String
+  data     Bytes
+}
+
+model Revision {
+  lessonId  String   @db.Uuid
+  lesson    Lesson   @relation(fields: [lessonId], references: [id])
+  version   Int
+  title     String
+  body      String
+  author    String   @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@id([lessonId, version])
+}
+
+model Progress {
+  memberId    String   @db.Uuid
+  member      Member   @relation(fields: [memberId], references: [id])
+  lessonId    String   @db.Uuid
+  lesson      Lesson   @relation(fields: [lessonId], references: [id])
+  version     Int
+  completedAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@id([memberId, lessonId])
+}
+
+model Grant {
+  memberId  String   @db.Uuid
+  member    Member   @relation(fields: [memberId], references: [id])
+  courseId  String   @db.Uuid
+  course    Course   @relation(fields: [courseId], references: [id])
+  decision  Decision @default(PENDING)
+  reviewer  String?  @db.Uuid
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@id([memberId, courseId])
+}
+
+model Assignment {
+  id       String       @id @default(uuid()) @db.Uuid
+  courseId String       @db.Uuid
+  course   Course       @relation(fields: [courseId], references: [id])
+  batch    String
+  brief    String
+  due      DateTime     @db.Timestamptz(3)
+  work     Submission[]
+
+  @@unique([courseId, batch])
+}
+
+model Submission {
+  memberId     String     @db.Uuid
+  member       Member     @relation(fields: [memberId], references: [id])
+  assignmentId String     @db.Uuid
+  assignment   Assignment @relation(fields: [assignmentId], references: [id])
+  url          String
+  submittedAt  DateTime   @default(now()) @db.Timestamptz(3)
+  grade        Int?
+  feedback     String?
+  reviewer     String?    @db.Uuid
+
+  @@id([memberId, assignmentId])
+}
